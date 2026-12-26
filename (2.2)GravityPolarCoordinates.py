@@ -20,21 +20,6 @@ def Polar_variables(Pos_red_x, Pos_red_y, Pos_blue_x, Pos_blue_y):
     theta = m.atan2(y_diff, x_diff) # Refer to the lab book for derivation
     return theta, x_diff, y_diff
 
-def Polar_variables_dict(Red, Blue):
-    """ This is a function t
-    o calculate the polar variables used in the resultant force functions """
-    #Unpack the dictionaries
-    Pos_red = Red.get("Position")
-    Pos_blue = Blue.get("Position")
-
-    x_diff = (Pos_blue[0] - Pos_red[0]) 
-    y_diff = (Pos_blue[1] - Pos_red[1])
-    theta = m.atan2(y_diff, x_diff) # Refer to the lab book for derivation
-
-    print(x_diff, y_diff, theta)
-    
-    return theta, x_diff, y_diff
-
 def Polar_variables_class(Red_class, Blue_class):
     """ Computes the distance between the two objects and also the angle they have to one another relative to the horizontal """
     difference = np.subtract(Blue_class.getPosition(), Red_class.getPosition() )
@@ -132,16 +117,6 @@ def main():
     time = 1/Framerate
 
     ##### Object variables #####
-    Red = { # Dictionary defining all the variables associated with Red
-        'Mass' : 2000,
-        'Position' : np.array([screen_x/2,(screen_y/2)+400]),
-        'InitialVelocity' : [600, 0]
-    }
-    Blue = {
-        'Mass' : 7500,
-        'Position' : np.array([screen_x/2,(screen_y/2)]),
-        'InitialVelocity' : [0, 0]
-        }
 
     Red_class = objects("red", 2000, np.array([screen_x/2,(screen_y/2)+400]),np.array([600,0]))
     Blue_class = objects("blue", 7500, np.array([screen_x/2,(screen_y/2)]),np.array([0,0]))
